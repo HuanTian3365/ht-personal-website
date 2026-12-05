@@ -1,69 +1,131 @@
-import Image from "next/image";
+import Link from "next/link";
+import { about, techGroups, knowledgeAreas, moreSections, posts } from "@/lib/content";
+import HeroMui from "@/components/HeroMui";
+import FeaturedRepos from "@/components/FeaturedRepos";
+import GitHubData from "@/components/GitHubData";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      {/* 1 · 全屏简介 */}
+      <HeroMui />
+
+      {/* 2 · 关于我 */}
+      <section className="flow" id="s-intro">
+        <div className="flow-inner">
+          <div className="about-head">
+            <span className="kick">ABOUT</span>
+            <h2 className="sec-title">关于我</h2>
+          </div>
+          <div className="about-grid">
+            <div className="about-left">
+              <p className="big-lead">{about.lead}</p>
+              <p className="about-note">{about.body}</p>
+            </div>
+            <div className="about-right">
+              <div className="about-col">
+                <div className="col-title">技术栈</div>
+                <div className="tech-groups">
+                  {techGroups.map((g) => (
+                    <div className="tech-group" key={g.label}>
+                      <span className="tg-label">{g.label}</span>
+                      <div className="level-tags">
+                        {g.items.map((t) => (
+                          <span
+                            key={t.name}
+                            className={`ltag ${t.level}`}
+                            aria-label={`${t.name}（${t.level === "expert" ? "熟练" : t.level === "proficient" ? "掌握" : "了解"}）`}
+                          >
+                            <span className="d" />
+                            {t.name}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="about-col">
+                <div className="col-title">涉及知识范围</div>
+                <div className="scope-tags">
+                  {knowledgeAreas.map((k) => (
+                    <span key={k} className="stag">
+                      {k}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* 3 · 精选作品 */}
+      <FeaturedRepos />
+
+      {/* 3.5 · GitHub 数据 */}
+      <GitHubData />
+
+      {/* 4-6 · 更多介绍 3 屏 */}
+      {moreSections.map((s, idx) => (
+        <section
+          className={`flow${idx === 0 ? "" : " flow-plain"}`}
+          key={s.no}
+          id={`s-more-${s.no}`}
+        >
+          <div className="flow-inner">
+            <div className="about-head">
+              <span className="kick">{s.kick}</span>
+              <h2 className="sec-title">{s.title}</h2>
+            </div>
+            <p className="more-lead">{s.lead}</p>
+            <ul className="more-list">
+              {s.items.map((it) => (
+                <li key={it.title}>
+                  <span className="mi-title">{it.title}</span>
+                  <span className="mi-detail">{it.detail}</span>
+                </li>
+              ))}
+            </ul>
+            {s.tags && (
+              <div className="tags">
+                {s.tags.map((t) => (
+                  <span className="tag" key={t}>
+                    {t}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+      ))}
+
+      {/* 7 · 个人博客 */}
+      <section className="flow" id="s-blog">
+        <div className="flow-inner">
+          <div className="about-head">
+            <span className="kick">BLOG</span>
+            <h2 className="sec-title">最近写的</h2>
+          </div>
+          <div>
+            {posts.slice(0, 4).map((post) => (
+              <Link className="post" key={post.slug} href="/blog">
+                <div className="date">{post.date}</div>
+                <div>
+                  <h3>{post.title}</h3>
+                  <div className="abs">{post.summary}</div>
+                </div>
+                <span className="cat">{post.tags[0] ?? "随笔"}</span>
+              </Link>
+            ))}
+          </div>
+          <div className="repo-actions">
+            <Link className="primary" href="/blog">
+              查看全部文章
+            </Link>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+    </>
   );
 }
