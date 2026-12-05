@@ -111,7 +111,9 @@ export default function Nav() {
           className={`flex min-w-0 items-center gap-2.5 text-ink transition-[opacity,transform] duration-[350ms] ${focusRing} ${
             showBrand ? "" : "pointer-events-none -translate-y-1.5 opacity-0"
           }`}
-          aria-hidden={!showBrand}
+          aria-hidden={showBrand ? undefined : true}
+          inert={!showBrand}
+          tabIndex={showBrand ? undefined : -1}
         >
           <Image
             src="/avatar.png"
