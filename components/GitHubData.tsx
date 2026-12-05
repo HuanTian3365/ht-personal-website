@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import ContributionSnake from "@/components/ContributionSnake";
 
 const STATS = [
@@ -8,12 +9,12 @@ const STATS = [
 ];
 
 const TECH = [
-  { name: "TypeScript", pct: 30, color: "#3178C6" },
-  { name: "Vue", pct: 22, color: "#41B883" },
-  { name: "JavaScript", pct: 16, color: "#F1E05A" },
-  { name: "Java", pct: 14, color: "#B07219" },
-  { name: "Python", pct: 10, color: "#3572A5" },
-  { name: "Astro", pct: 8, color: "#FF5A03" },
+  { name: "TypeScript", pct: 30, color: "#3178C6", swatch: "bg-[#3178C6]" },
+  { name: "Vue", pct: 22, color: "#41B883", swatch: "bg-[#41B883]" },
+  { name: "JavaScript", pct: 16, color: "#F1E05A", swatch: "bg-[#F1E05A]" },
+  { name: "Java", pct: 14, color: "#B07219", swatch: "bg-[#B07219]" },
+  { name: "Python", pct: 10, color: "#3572A5", swatch: "bg-[#3572A5]" },
+  { name: "Astro", pct: 8, color: "#FF5A03", swatch: "bg-[#FF5A03]" },
 ];
 
 const WEEKS = 53;
@@ -84,16 +85,13 @@ export default function GitHubData() {
             <div className={colTitle}>技术栈分布</div>
             <div className="mt-3.5 flex items-center gap-7">
               <div
-                className="relative size-[140px] shrink-0 rounded-full after:absolute after:inset-[24%] after:rounded-full after:bg-card after:content-[''] max-[820px]:size-[120px]"
-                style={{ background: `conic-gradient(${donut})` }}
+                className="relative size-[140px] shrink-0 rounded-full bg-[conic-gradient(var(--donut))] after:absolute after:inset-[24%] after:rounded-full after:bg-card after:content-[''] max-[820px]:size-[120px]"
+                style={{ "--donut": donut } as CSSProperties}
               />
               <div className="flex flex-1 flex-col gap-[9px]">
                 {TECH.map((t) => (
                   <div className="flex items-center gap-2 text-[13px] text-muted" key={t.name}>
-                    <i
-                      className="size-[9px] shrink-0 rounded-full"
-                      style={{ background: t.color }}
-                    />
+                    <i className={`size-[9px] shrink-0 rounded-full ${t.swatch}`} />
                     <span className="flex-1">{t.name}</span>
                     <span className="text-ink tabular-nums">{t.pct}%</span>
                   </div>
