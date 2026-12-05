@@ -45,36 +45,57 @@ const donut = (() => {
   }).join(", ");
 })();
 
+const flow =
+  "relative flex min-h-svh items-center overflow-hidden border-t border-line scroll-mt-[72px]";
+const flowInner =
+  "relative z-[2] mx-auto w-full max-w-site px-[30px] max-[560px]:px-5";
+const aboutHead = "mb-10";
+const kick = "font-mono text-xs tracking-[0.15em] text-accent";
+const secTitle =
+  "mt-3 text-[clamp(1.8rem,3.4vw,2.6rem)] font-bold tracking-[-0.02em]";
+const colTitle = "mb-3.5 text-[13px] tracking-[0.02em] text-muted";
+const card = "rounded-xl border border-line bg-card p-6";
+
 export default function GitHubData() {
   return (
-    <section className="flow" id="s-github">
-      <div className="flow-inner">
-        <div className="about-head">
-          <span className="kick">GITHUB</span>
-          <h2 className="sec-title">GitHub 数据</h2>
+    <section className={flow} id="s-github">
+      <div className={flowInner}>
+        <div className={aboutHead}>
+          <span className={kick}>GITHUB</span>
+          <h2 className={secTitle}>GitHub 数据</h2>
         </div>
 
-        <div className="gh-top">
-          <div className="gh-card gh-stats">
+        <div className="grid grid-cols-2 gap-4 max-[820px]:grid-cols-1">
+          <div className={`${card} grid grid-cols-2 gap-x-6 gap-y-5`}>
             {STATS.map((s) => (
-              <div className="gh-stat" key={s.label}>
-                <span className="gh-num">{s.num}</span>
-                <span className="gh-label">{s.label}</span>
+              <div className="flex flex-col gap-1" key={s.label}>
+                <span className="text-[34px] leading-none font-bold tracking-[-0.02em] text-accent">
+                  {s.num}
+                </span>
+                <span className="text-[13px] text-muted">{s.label}</span>
               </div>
             ))}
-            <div className="gh-note">示意数据 · 接入 GitHub Token 后显示实时</div>
+            <div className="col-span-full mt-1.5 text-[11.5px] text-faint">
+              示意数据 · 接入 GitHub Token 后显示实时
+            </div>
           </div>
 
-          <div className="gh-card">
-            <div className="col-title">技术栈分布</div>
-            <div className="gh-tech-body">
-              <div className="gh-donut" style={{ background: `conic-gradient(${donut})` }} />
-              <div className="gh-legend">
+          <div className={card}>
+            <div className={colTitle}>技术栈分布</div>
+            <div className="mt-3.5 flex items-center gap-7">
+              <div
+                className="relative size-[140px] shrink-0 rounded-full after:absolute after:inset-[24%] after:rounded-full after:bg-card after:content-[''] max-[820px]:size-[120px]"
+                style={{ background: `conic-gradient(${donut})` }}
+              />
+              <div className="flex flex-1 flex-col gap-[9px]">
                 {TECH.map((t) => (
-                  <div className="gh-leg" key={t.name}>
-                    <i style={{ background: t.color }} />
-                    <span className="gh-leg-name">{t.name}</span>
-                    <span className="gh-leg-pct">{t.pct}%</span>
+                  <div className="flex items-center gap-2 text-[13px] text-muted" key={t.name}>
+                    <i
+                      className="size-[9px] shrink-0 rounded-full"
+                      style={{ background: t.color }}
+                    />
+                    <span className="flex-1">{t.name}</span>
+                    <span className="text-ink tabular-nums">{t.pct}%</span>
                   </div>
                 ))}
               </div>

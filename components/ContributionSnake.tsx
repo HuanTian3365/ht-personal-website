@@ -2,6 +2,16 @@
 
 import { useEffect, useMemo, useState } from "react";
 
+const levelClass = [
+  "bg-line",
+  "bg-[#0e4429]",
+  "bg-[#006d32]",
+  "bg-[#26a641]",
+  "bg-[#39d353]",
+] as const;
+
+const cellBase = "inline-block size-[18px] rounded-[3px] transition-colors duration-100";
+
 export default function ContributionSnake({
   cells,
   total,
@@ -44,25 +54,34 @@ export default function ContributionSnake({
   }, [headPos, path]);
 
   return (
-    <div className="gh-heatwrap">
-      <div className="gh-heathead">
-        <span className="col-title">提交记录</span>
-        <span className="gh-total">过去一年约 {total} 次提交（示意）</span>
+    <div className="mt-[34px] overflow-x-auto">
+      <div className="mb-3.5 flex items-baseline justify-between gap-3">
+        <span className="text-[13px] tracking-[0.02em] text-muted">提交记录</span>
+        <span className="text-xs text-faint">
+          过去一年约 {total} 次提交（示意）
+        </span>
       </div>
-      <div className="gh-heat" aria-hidden="true">
+      <div
+        className="grid w-max grid-flow-col grid-rows-7 auto-cols-[18px] gap-0.5"
+        aria-hidden="true"
+      >
         {cells.map((l, i) => (
           <span
             key={i}
-            className={`gh-cell ${
-              i === headIndex ? "snake-head" : snakeSet.has(i) ? "snake" : `l${l}`
+            className={`${cellBase} ${
+              i === headIndex
+                ? "bg-[#e9d5ff] shadow-[0_0_9px_rgba(233,213,255,0.95)]"
+                : snakeSet.has(i)
+                  ? "bg-[#a855f7] shadow-[0_0_6px_rgba(168,85,247,0.7)]"
+                  : levelClass[l]
             }`}
           />
         ))}
       </div>
-      <div className="gh-heatlegend">
+      <div className="mt-3 flex items-center gap-1 text-[11px] text-faint">
         <span>少</span>
         {[0, 1, 2, 3, 4].map((l) => (
-          <span key={l} className={`gh-cell l${l}`} />
+          <span key={l} className={`inline-block size-3 rounded-[3px] ${levelClass[l]}`} />
         ))}
         <span>多</span>
       </div>
