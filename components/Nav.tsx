@@ -131,7 +131,10 @@ export default function Nav() {
         <div className="flex items-center gap-3 max-[560px]:gap-2">
           <nav className="inline-flex items-center gap-1 rounded-full border border-line bg-card p-1">
             {NAV.map((item) => {
-              const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+              const active =
+                item.href === "/"
+                  ? pathname === "/" || pathname === "/home"
+                  : pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
                 <Link
                   key={item.key}
