@@ -1,4 +1,28 @@
+import { cacheLife } from "next/cache";
 import { featuredRepos, type FeaturedRepo } from "@/lib/content";
+
+type GitHubRepo = {
+  name: string;
+  description: string | null;
+  stargazers_count: number;
+  forks_count: number;
+};
+
+async function fetchGitHubRepos(token: string | undefined): Promise<GitHubRepo[]> {
+  "use cache";
+  cacheLife("hours");
+
+  const res = await fetch(
+    "https://api.github.com/users/HuanTian3365/repos?per_page=100&type=owner",
+    {
+      headers: token
+        ? { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
+        : { Accept: "application/vnd.github+json" },
+    },
+  );
+  if (!res.ok) throw new Error(`github ${res.status}`);
+  return (await res.json()) as GitHubRepo[];
+}
 
 /**
  * 从 GitHub 拉取精选仓库的实时 star / fork（有 GITHUB_TOKEN 时走认证请求，
@@ -7,22 +31,7 @@ import { featuredRepos, type FeaturedRepo } from "@/lib/content";
 export async function getFeaturedRepos(): Promise<FeaturedRepo[]> {
   const token = process.env.GITHUB_TOKEN;
   try {
-    const res = await fetch(
-      "https://api.github.com/users/HuanTian3365/repos?per_page=100&type=owner",
-      {
-        headers: token
-          ? { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
-          : { Accept: "application/vnd.github+json" },
-        next: { revalidate: 3600 },
-      },
-    );
-    if (!res.ok) throw new Error(`github ${res.status}`);
-    const list = (await res.json()) as Array<{
-      name: string;
-      description: string | null;
-      stargazers_count: number;
-      forks_count: number;
-    }>;
+    const list = await fetchGitHubRepos(token);
     const byName = new Map(list.map((r) => [r.name, r]));
     return featuredRepos.map((f) => {
       const r = byName.get(f.name);
