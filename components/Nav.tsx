@@ -2,17 +2,18 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { GITHUB_URL } from "@/lib/site";
 import { profile } from "@/lib/content";
 
-const NAV = [
-  { key: "home", label: "首页", href: "/" },
-  // 临时隐藏 /projects 与 /blog（对应目录已改为 app/_projects、app/_blog），恢复时重新加回：
-  // { key: "projects", label: "项目", href: "/projects" },
-  // { key: "blog", label: "博客", href: "/blog" },
-];
+// 顶部导航 pill 已隐藏：其中只剩「首页」一项，留着会显示成一个空的圆角胶囊。
+// 恢复时取消下面 NAV 的注释，并把 Nav() 里注释掉的 <nav> 块和 usePathname 一并放回。
+// const NAV = [
+//   { key: "home", label: "首页", href: "/" },
+//   // 临时隐藏 /projects 与 /blog（对应目录已改为 app/_projects、app/_blog），恢复时重新加回：
+//   // { key: "projects", label: "项目", href: "/projects" },
+//   // { key: "blog", label: "博客", href: "/blog" },
+// ];
 
 type Theme = "dark" | "light";
 
@@ -68,7 +69,8 @@ function MoonIcon() {
 }
 
 export default function Nav() {
-  const pathname = usePathname();
+  // 导航 pill 隐藏后 usePathname 不再使用，恢复导航时同步解开下面的注释。
+  // const pathname = usePathname();
   const mode = useSyncExternalStore(
     subscribeTheme,
     getThemeSnapshot,
@@ -130,6 +132,8 @@ export default function Nav() {
           </span>
         </Link>
         <div className="flex items-center gap-3 max-[560px]:gap-2">
+          {/* 导航 pill 已隐藏（原本只剩「首页」一项，空容器会留下一个空圆角框）。
+              恢复时取消这段注释，并同时恢复文件顶部的 NAV、usePathname 导入和 pathname 变量。
           <nav className="inline-flex items-center gap-1 rounded-full border border-line bg-card p-1">
             {NAV.map((item) => {
               const active =
@@ -151,6 +155,7 @@ export default function Nav() {
               );
             })}
           </nav>
+          */}
           <a
             className={`inline-flex size-[34px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-line-2 bg-transparent text-muted transition-colors hover:border-accent hover:text-accent max-[560px]:size-[30px] ${focusRing}`}
             href={GITHUB_URL}
