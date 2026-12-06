@@ -9,8 +9,9 @@ import { profile } from "@/lib/content";
 
 const NAV = [
   { key: "home", label: "首页", href: "/" },
-  { key: "projects", label: "项目", href: "/projects" },
-  { key: "blog", label: "博客", href: "/blog" },
+  // 临时隐藏 /projects 与 /blog（对应目录已改为 app/_projects、app/_blog），恢复时重新加回：
+  // { key: "projects", label: "项目", href: "/projects" },
+  // { key: "blog", label: "博客", href: "/blog" },
 ];
 
 type Theme = "dark" | "light";

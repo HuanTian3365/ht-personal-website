@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { getFeaturedRepos } from "@/lib/github";
 import { GITHUB_REPOS_URL } from "@/lib/site";
 
@@ -92,12 +91,6 @@ export default async function FeaturedRepos() {
           >
             在 GitHub 查看全部
           </a>
-          <Link
-            className={`${actionBase} border border-line-2 text-ink hover:border-accent hover:text-accent`}
-            href="/projects"
-          >
-            查看全部
-          </Link>
         </div>
       </div>
     </section>

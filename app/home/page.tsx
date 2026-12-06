@@ -1,11 +1,6 @@
-import Link from "next/link";
-import { about, techGroups, knowledgeAreas, moreSections, posts } from "@/lib/content";
+import { about, techGroups, knowledgeAreas, moreSections } from "@/lib/content";
 import Hero from "@/components/Hero";
 import FeaturedRepos from "@/components/FeaturedRepos";
-import GitHubData from "@/components/GitHubData";
-
-const focusRing =
-  "focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent";
 
 const flowBase =
   "relative flex min-h-svh items-center overflow-hidden scroll-mt-[72px]";
@@ -32,8 +27,6 @@ const levelStyles = {
     dot: "bg-[#f2b33d]",
   },
 } as const;
-
-const postClass = `group grid grid-cols-[130px_1fr_auto] items-baseline gap-[26px] border-t border-line py-[26px] first:border-t-0 max-[820px]:grid-cols-1 max-[820px]:gap-1.5 ${focusRing}`;
 
 export default function HomePage() {
   return (
@@ -105,8 +98,7 @@ export default function HomePage() {
       {/* 3 · 精选作品 */}
       <FeaturedRepos />
 
-      {/* 3.5 · GitHub 数据 */}
-      <GitHubData />
+      {/* 3.5 · GitHub 数据：<GitHubData /> 已临时隐藏（组件仍保留在 components/GitHubData.tsx） */}
 
       {/* 4-6 · 更多介绍 3 屏 */}
       {moreSections.map((s, idx) => (
@@ -151,41 +143,7 @@ export default function HomePage() {
         </section>
       ))}
 
-      {/* 7 · 个人博客 */}
-      <section className={flow} id="s-blog">
-        <div className={flowInner}>
-          <div className={aboutHead}>
-            <span className={kick}>BLOG</span>
-            <h2 className={secTitle}>最近写的</h2>
-          </div>
-          <div>
-            {posts.slice(0, 4).map((post) => (
-              <Link className={postClass} key={post.slug} href="/blog">
-                <div className="font-mono text-xs text-faint">{post.date}</div>
-                <div>
-                  <h3 className="m-0 text-[19px] font-medium tracking-[-0.01em] transition-colors group-hover:text-accent">
-                    {post.title}
-                  </h3>
-                  <div className="mt-1.5 max-w-[56ch] text-sm text-muted">
-                    {post.summary}
-                  </div>
-                </div>
-                <span className="rounded-full border border-line px-2.5 py-[3px] font-mono text-[11px] text-muted">
-                  {post.tags[0] ?? "随笔"}
-                </span>
-              </Link>
-            ))}
-          </div>
-          <div className="mt-10 flex flex-wrap justify-center gap-3.5">
-            <Link
-              className={`rounded-full border border-accent bg-accent px-6 py-[11px] text-sm font-semibold text-accent-ink transition-colors hover:border-[#4df0b5] hover:bg-[#4df0b5] hover:text-accent-ink ${focusRing}`}
-              href="/blog"
-            >
-              查看全部文章
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* 7 · 个人博客「最近写的」已临时隐藏：/blog 路由已停用，posts 数据仍在 lib/content.ts */}
     </>
   );
 }

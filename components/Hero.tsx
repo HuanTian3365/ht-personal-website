@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { profile } from "@/lib/content";
 import { GITHUB_URL } from "@/lib/site";
 
@@ -41,12 +40,6 @@ export default function Hero() {
         <p className="mt-4 text-[15px] text-faint italic">“{profile.quote}”</p>
 
         <div className="mt-10 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <Link
-            href="/projects"
-            className={`${cta} bg-accent text-accent-ink hover:brightness-[1.06]`}
-          >
-            查看作品
-          </Link>
           <a
             href={GITHUB_URL}
             target="_blank"
@@ -55,9 +48,6 @@ export default function Hero() {
           >
             GitHub
           </a>
-          <Link href="/blog" className={ghostCta}>
-            博客
-          </Link>
         </div>
       </div>
     </section>
